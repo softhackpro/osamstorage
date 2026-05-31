@@ -1,0 +1,35 @@
+{
+  "name": "osamstorage",
+  "version": "1.0.9",
+  "description": "A seamless chunked upload SDK for React and React Native",
+  "main": "dist/web.js",
+  "files": [
+    "dist"
+  ],
+"scripts": {
+  "build": "tsup src/web.ts src/native.ts --format cjs,esm --dts --clean"
+},
+"exports": {
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.mjs",
+      "require": "./dist/web.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.mjs",
+      "require": "./dist/native.js"
+    }
+  },
+  "dependencies": {
+    "expo-file-system": "*"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  }
+}
